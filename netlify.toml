@@ -1,0 +1,56 @@
+# House of Gehna — Netlify configuration (credit-conscious; see CLAUDE.md §12)
+#
+# Dashboard settings to apply once (not configurable here):
+#   Site configuration → Build & deploy → Branches and deploy contexts:
+#     Production branch: main · Branch deploys: "Deploy only the production branch"
+#     Deploy Previews: "Don't deploy pull requests"
+#   Environment variables: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, SITE_URL
+#     (SITE_INDEXABLE=true only at launch, production context only).
+#   Never add Razorpay or Resend secrets here — they live in Supabase Edge Function secrets.
+# Not used: Netlify Forms, Identity, Blobs, databases.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Skip non-production and docs-only builds. Exit 0 = skip.
+  ignore = "bash scripts/netlify-ignore.sh"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NPM_FLAGS = "--no-audit --no-fund"
+
+# Non-production contexts are always noindex: the build reads CONTEXT and
+# vite-plugins/indexing-guard.ts emits robots.txt `Disallow: /`, an
+# `X-Robots-Tag: noindex, nofollow` _headers rule and a meta robots tag.
+# Forcing SITE_INDEXABLE off here guarantees it even if the variable is
+# accidentally scoped to all contexts in the dashboard.
+[context.deploy-preview.environment]
+  SITE_INDEXABLE = "false"
+
+[context.branch-deploy.environment]
+  SITE_INDEXABLE = "false"
+
+# SPA fallback (edge functions for link previews run before this in Phase 6).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Hashed build assets never change — cache forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/demo/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
