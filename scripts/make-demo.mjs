@@ -22,6 +22,15 @@ const CARE_925 =
 const CARE_OXI =
   'Oxidised finish is part of the design — do not polish it off. Store dry in the pouch provided and keep away from moisture and perfume.'
 
+// Buy-back / exchange terms differ per piece (client, Nov 2026). Demo wording only —
+// a few products are left blank to show the "ask us" fallback.
+const BUYBACK = [
+  'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.',
+  'Exchange within 15 days of delivery for another piece of equal or higher value (unworn, with tags and invoice). Buy-back at 60% of the prevailing silver rate on net weight.',
+  'Gold-polish pieces: exchange within 7 days if unworn. Buy-back at 50% of the silver value; polish and labour are not refunded.',
+  '',
+]
+
 const products = [
   // Rings
   { cat: 'rings', code: 'RNG', name: 'Aranya Leaf Band Ring', price: 1299, mrp: 1899, purity: '925', occ: ['daily-wear', 'office', 'gifting'], gen: ['women'], w: 2.4, finishVariants: false, sizes: RING_SIZES, motif: 'ring', featured: true,
@@ -104,7 +113,7 @@ const REVIEW_TEXT = [
 const slugify = (s) => s.toLowerCase().replace(/’/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 const q = (s) => (s == null ? 'null' : `'${String(s).replace(/'/g, "''")}'`)
 const arr = (a) => `array[${a.map(q).join(', ')}]::text[]`
-const FINISH_LABEL = { silver: 'Silver', oxidised: 'Oxidised', 'rose-gold': 'Rose Gold Plated', 'gold-plated': 'Gold Plated' }
+const FINISH_LABEL = { silver: 'Silver', oxidised: 'Oxidised', 'rose-gold': 'Rose Gold Polish', 'gold-plated': 'Gold Polish' }
 
 // Deterministic pseudo-random so re-running produces identical output.
 let seed = 42
@@ -137,9 +146,9 @@ on conflict (pincode) do nothing;
     out.push(`-- ${p.name}
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select ${q(slug)}, ${q(p.name)}, ${q(p.desc)}, c.id, 'silver', ${q(p.purity)}, ${arr(p.occ)}, ${arr(p.gen)}, ${q(care)},
-    ${p.w}, ${p.mrp * 100}, ${p.price * 100}, true, ${p.featured ? 'true' : 'false'}, now() - interval '${daysAgo} days', true
+    ${q(p.finishes?.includes('gold-plated') ? BUYBACK[2] : BUYBACK[i % 4 === 3 ? 3 : i % 2])}, ${p.w}, ${p.mrp * 100}, ${p.price * 100}, true, ${p.featured ? 'true' : 'false'}, now() - interval '${daysAgo} days', true
   from public.categories c where c.slug = ${q(p.cat)}
   returning id
 )`)

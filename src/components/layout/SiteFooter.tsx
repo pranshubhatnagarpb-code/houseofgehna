@@ -76,7 +76,7 @@ export function SiteFooter() {
             © {year} {SITE.name}, {SITE.address.city}. All prices are inclusive of all taxes.
           </p>
           {/* Legal name, GSTIN and grievance officer come from store settings once confirmed. */}
-          <p>GSTIN: [TO CONFIRM] · Grievance Officer: [TO CONFIRM]</p>
+          <p>GSTIN: {SITE.gstin} · Grievance Officer: [TO CONFIRM]</p>
         </div>
       </div>
     </footer>

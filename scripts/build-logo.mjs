@@ -101,17 +101,24 @@ const flourish = [
   'Z',
 ].join(' ')
 
-// Sub-line "GOLD SILVER GEMS", tracked wide and centred under the main line.
-const SUB = 19
-const subProbe = setText(serifMedium, 'GOLD SILVER GEMS', 0, 0, SUB, 0.42)
+// Sub-line, tracked wide and centred under the main line. The client asked for the
+// signboard's "GOLD SILVER GEMS" to read silver-only (Nov 2026). Tracking shrinks
+// so the text always leaves room for a short hairline rule on each side.
+const SUBLINE_TEXT = process.env.LOGO_SUBLINE ?? 'SILVER & GOLD POLISH JEWELLERY'
+const SUB = 15
 const mainWidth = lineEnd - PAD
+const MIN_RULE = 34
+const ruleGap = 12
+const maxSubWidth = mainWidth - 2 * (MIN_RULE + ruleGap)
+let subTrack = 0.42
+while (subTrack > 0.05 && setText(serifMedium, SUBLINE_TEXT, 0, 0, SUB, subTrack).width > maxSubWidth) subTrack -= 0.01
+const subProbe = setText(serifMedium, SUBLINE_TEXT, 0, 0, SUB, subTrack)
 const subX = PAD + (mainWidth - subProbe.width) / 2
-const SUB_BASE = BASE + 46
-const sub = setText(serifMedium, 'GOLD SILVER GEMS', subX, SUB_BASE, SUB, 0.42)
+const SUB_BASE = BASE + 44
+const sub = setText(serifMedium, SUBLINE_TEXT, subX, SUB_BASE, SUB, subTrack)
 
 // Hairlines either side of the sub-line, echoing the banner's rule.
 const ruleY = SUB_BASE - SUB * 0.33
-const ruleGap = 14
 const rules = [
   `M${PAD} ${ruleY.toFixed(2)} H${(subX - ruleGap).toFixed(2)}`,
   `M${(subX + sub.width + ruleGap).toFixed(2)} ${ruleY.toFixed(2)} H${lineEnd.toFixed(2)}`,
@@ -122,7 +129,7 @@ const H = Math.ceil(SUB_BASE + 10)
 
 function logoSvg({ main, subColor, title }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-labelledby="t">
-  <title id="t">${title}</title>
+  <title id="t">${title.replace(/&/g, "&amp;")}</title>
   <g fill="${main}">
     <path d="${part1.d}"/>
     <path d="${gPath}"/>
@@ -135,7 +142,7 @@ function logoSvg({ main, subColor, title }) {
 `
 }
 
-const TITLE = 'House of Gehna — Gold Silver Gems'
+const TITLE = 'House of Gehna — Silver & Gold Polish Jewellery'
 writeFileSync(join(root, 'public/logo.svg'), logoSvg({ main: LOGO_RED, subColor: SUBLINE, title: TITLE }))
 writeFileSync(join(root, 'public/logo-white.svg'), logoSvg({ main: '#FFFFFF', subColor: '#FFFFFF', title: TITLE }))
 

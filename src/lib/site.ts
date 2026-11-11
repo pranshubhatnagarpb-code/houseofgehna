@@ -5,8 +5,9 @@
 export const SITE = {
   name: 'House of Gehna',
   tagline: 'Sparkle with Elegance and Style',
-  showroomLine: 'Exclusive Showroom for Gold & Silver Jewellery',
-  signboardLine: 'Gold Silver Gems',
+  showroomLine: 'Exclusive Showroom for Silver & Gold Polish Jewellery',
+  signboardLine: 'Silver & Gold Polish Jewellery',
+  gstin: '08AVLPJ7937R1ZH',
   address: {
     line1: '431 B, Bhopalpura Main Rd',
     line2: 'Near Lotus Showroom, Ashok Nagar',

@@ -1,6 +1,6 @@
 # House of Gehna — online store
 
-Silver (later gold & gems) jewellery store for House of Gehna, Udaipur. Delivery within Rajasthan only.
+Silver and gold-polish silver jewellery store for House of Gehna, Udaipur. Delivery within Rajasthan only.
 Full spec, architecture and decisions: **[CLAUDE.md](CLAUDE.md)**.
 
 ## Stack

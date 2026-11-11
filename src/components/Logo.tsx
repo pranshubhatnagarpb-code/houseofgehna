@@ -15,7 +15,7 @@ export function Logo({ variant = 'color', className }: LogoProps) {
   return (
     <img
       src={variant === 'white' ? '/logo-white.svg' : '/logo.svg'}
-      alt="House of Gehna — Gold Silver Gems"
+      alt="House of Gehna — Silver & Gold Polish Jewellery"
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
       className={cn('h-auto select-none', className)}

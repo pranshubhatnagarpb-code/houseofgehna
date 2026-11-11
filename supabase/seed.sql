@@ -15,9 +15,9 @@ on conflict (pincode) do nothing;
 -- Aranya Leaf Band Ring
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'aranya-leaf-band-ring', 'Aranya Leaf Band Ring', 'A slim band wrapped in tiny hand-finished leaves, inspired by the Aravalli hills around Udaipur. Light enough to wear every day and stack with other rings.', c.id, 'silver', '925', array['daily-wear', 'office', 'gifting']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    2.4, 189900, 129900, true, true, now() - interval '90 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 2.4, 189900, 129900, true, true, now() - interval '90 days', true
   from public.categories c where c.slug = 'rings'
   returning id
 )
@@ -41,9 +41,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Solitaire Halo Ring
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'solitaire-halo-ring', 'Solitaire Halo Ring', 'A round zircon solitaire framed by a halo of smaller stones on a polished sterling silver band. The ring that gets noticed across the table.', c.id, 'silver', '925', array['party', 'gifting', 'wedding']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    3.1, 279900, 189900, true, false, now() - interval '87 days', true
+    'Exchange within 15 days of delivery for another piece of equal or higher value (unworn, with tags and invoice). Buy-back at 60% of the prevailing silver rate on net weight.', 3.1, 279900, 189900, true, false, now() - interval '87 days', true
   from public.categories c where c.slug = 'rings'
   returning id
 )
@@ -67,9 +67,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Oxidised Mandala Statement Ring
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'oxidised-mandala-statement-ring', 'Oxidised Mandala Statement Ring', 'A wide, adjustable-look statement ring with an engraved mandala and an oxidised finish that brings out every line. Pairs beautifully with kurtas and sarees.', c.id, 'silver', '925', array['festive', 'party']::text[], array['women']::text[], 'Oxidised finish is part of the design — do not polish it off. Store dry in the pouch provided and keep away from moisture and perfume.',
-    6.8, 199900, 149900, true, false, now() - interval '84 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 6.8, 199900, 149900, true, false, now() - interval '84 days', true
   from public.categories c where c.slug = 'rings'
   returning id
 )
@@ -91,9 +91,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Twisted Rope Men’s Band
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'twisted-rope-mens-band', 'Twisted Rope Men’s Band', 'A solid sterling silver band with a twisted rope pattern and a comfortable rounded inner edge. Understated, heavy, made to be worn daily.', c.id, 'silver', '925', array['daily-wear', 'gifting']::text[], array['men']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    7.5, 299900, 229900, true, false, now() - interval '81 days', true
+    '', 7.5, 299900, 229900, true, false, now() - interval '81 days', true
   from public.categories c where c.slug = 'rings'
   returning id
 )
@@ -116,9 +116,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Meenakari Jhumka Earrings
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'meenakari-jhumka-earrings', 'Meenakari Jhumka Earrings', 'Bell-shaped jhumkas with hand-painted meenakari detail and tiny silver beads that move as you do. A festive classic, in two finishes.', c.id, 'silver', '925', array['festive', 'wedding']::text[], array['women']::text[], 'Oxidised finish is part of the design — do not polish it off. Store dry in the pouch provided and keep away from moisture and perfume.',
-    9.2, 349900, 249900, true, true, now() - interval '78 days', true
+    'Gold-polish pieces: exchange within 7 days if unworn. Buy-back at 50% of the silver value; polish and labour are not refunded.', 9.2, 349900, 249900, true, true, now() - interval '78 days', true
   from public.categories c where c.slug = 'earrings'
   returning id
 )
@@ -126,7 +126,7 @@ with prod as (
   insert into public.product_variants (product_id, sku, size, length, finish, mrp_paise, price_paise, stock, sort_order)
   select prod.id, v.* from prod, (values
     ('HOG-EAR-005-OXIDISED', null, null, 'Oxidised', null::bigint, null::bigint, 4, 0),
-    ('HOG-EAR-005-GOLDPLATED', null, null, 'Gold Plated', null::bigint, null::bigint, 2, 1)
+    ('HOG-EAR-005-GOLDPLATED', null, null, 'Gold Polish', null::bigint, null::bigint, 2, 1)
   ) as v(sku, size, length, finish, mrp_paise, price_paise, stock, sort_order)
   returning 1
 )
@@ -139,9 +139,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Pearl Drop Chandbali
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'pearl-drop-chandbali', 'Pearl Drop Chandbali', 'Crescent chandbalis edged with freshwater-style pearls and a cut-work centre. Statement earrings that still feel light.', c.id, 'silver', '925', array['wedding', 'festive', 'party']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    8.4, 359900, 279900, true, false, now() - interval '75 days', true
+    'Exchange within 15 days of delivery for another piece of equal or higher value (unworn, with tags and invoice). Buy-back at 60% of the prevailing silver rate on net weight.', 8.4, 359900, 279900, true, false, now() - interval '75 days', true
   from public.categories c where c.slug = 'earrings'
   returning id
 )
@@ -161,9 +161,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Tiny Star Studs
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'tiny-star-studs', 'Tiny Star Studs', 'Minimal five-point star studs with a single sparkling stone. Screw-back closures make them safe for kids and everyday wear.', c.id, 'silver', '925', array['daily-wear', 'office', 'gifting']::text[], array['women', 'kids']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    1.1, 119900, 79900, true, false, now() - interval '72 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 1.1, 119900, 79900, true, false, now() - interval '72 days', true
   from public.categories c where c.slug = 'earrings'
   returning id
 )
@@ -183,9 +183,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Lotus Hoop Earrings
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'lotus-hoop-earrings', 'Lotus Hoop Earrings', 'Medium hoops with a small lotus at the base, a nod to the lakes of Udaipur. Hinged closure, easy to put on.', c.id, 'silver', '925', array['daily-wear', 'party']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    4.6, 219900, 159900, true, false, now() - interval '69 days', true
+    '', 4.6, 219900, 159900, true, false, now() - interval '69 days', true
   from public.categories c where c.slug = 'earrings'
   returning id
 )
@@ -193,7 +193,7 @@ with prod as (
   insert into public.product_variants (product_id, sku, size, length, finish, mrp_paise, price_paise, stock, sort_order)
   select prod.id, v.* from prod, (values
     ('HOG-EAR-008-SILVER', null, null, 'Silver', null::bigint, null::bigint, 4, 0),
-    ('HOG-EAR-008-ROSEGOLD', null, null, 'Rose Gold Plated', null::bigint, null::bigint, 2, 1)
+    ('HOG-EAR-008-ROSEGOLD', null, null, 'Rose Gold Polish', null::bigint, null::bigint, 2, 1)
   ) as v(sku, size, length, finish, mrp_paise, price_paise, stock, sort_order)
   returning 1
 )
@@ -206,9 +206,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Peacock Feather Pendant
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'peacock-feather-pendant', 'Peacock Feather Pendant', 'A peacock feather pendant with blue and green stones set into hand-cut silver. Chain sold separately.', c.id, 'silver', '925', array['festive', 'gifting']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    3.8, 239900, 169900, true, true, now() - interval '66 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 3.8, 239900, 169900, true, true, now() - interval '66 days', true
   from public.categories c where c.slug = 'pendants'
   returning id
 )
@@ -228,9 +228,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Moonstone Teardrop Pendant
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'moonstone-teardrop-pendant', 'Moonstone Teardrop Pendant', 'A softly glowing teardrop moonstone in a fine sterling silver bezel. Calm, elegant, and easy to layer. Chain sold separately.', c.id, 'silver', '925', array['party', 'gifting']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    3.2, 249900, 189900, true, false, now() - interval '63 days', true
+    'Exchange within 15 days of delivery for another piece of equal or higher value (unworn, with tags and invoice). Buy-back at 60% of the prevailing silver rate on net weight.', 3.2, 249900, 189900, true, false, now() - interval '63 days', true
   from public.categories c where c.slug = 'pendants'
   returning id
 )
@@ -250,9 +250,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Om Pendant
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'om-pendant', 'Om Pendant', 'A polished round pendant with a raised Om, finished on both sides. Meaningful, minimal, suitable for everyone. Chain sold separately.', c.id, 'silver', '925', array['daily-wear', 'gifting']::text[], array['unisex']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    2.6, 139900, 99900, true, false, now() - interval '60 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 2.6, 139900, 99900, true, false, now() - interval '60 days', true
   from public.categories c where c.slug = 'pendants'
   returning id
 )
@@ -272,9 +272,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Classic Box Chain
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'classic-box-chain', 'Classic Box Chain', 'A sturdy box chain with a lobster clasp, strong enough for pendants and smart enough to wear alone.', c.id, 'silver', '925', array['daily-wear', 'office']::text[], array['unisex']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    5.5, 269900, 199900, true, false, now() - interval '57 days', true
+    '', 5.5, 269900, 199900, true, false, now() - interval '57 days', true
   from public.categories c where c.slug = 'chains'
   returning id
 )
@@ -296,9 +296,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Rope Chain for Men
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'rope-chain-for-men', 'Rope Chain for Men', 'A 3 mm diamond-cut rope chain that catches the light from every angle. Weighty, solid and built to last.', c.id, 'silver', '925', array['daily-wear', 'party']::text[], array['men']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    14, 499900, 399900, true, false, now() - interval '54 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 14, 499900, 399900, true, false, now() - interval '54 days', true
   from public.categories c where c.slug = 'chains'
   returning id
 )
@@ -320,9 +320,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Delicate Cable Chain
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'delicate-cable-chain', 'Delicate Cable Chain', 'A fine cable chain that sits close to the collarbone. The easiest way to wear your favourite pendant.', c.id, 'silver', '925', array['daily-wear', 'gifting']::text[], array['women', 'kids']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    2.1, 129900, 89900, true, false, now() - interval '51 days', true
+    'Exchange within 15 days of delivery for another piece of equal or higher value (unworn, with tags and invoice). Buy-back at 60% of the prevailing silver rate on net weight.', 2.1, 129900, 89900, true, false, now() - interval '51 days', true
   from public.categories c where c.slug = 'chains'
   returning id
 )
@@ -344,9 +344,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Ghungroo Charm Bracelet
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'ghungroo-charm-bracelet', 'Ghungroo Charm Bracelet', 'A link bracelet hung with tiny ghungroo charms that chime softly. Traditional sound, modern shape.', c.id, 'silver', '925', array['festive', 'gifting']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    7, 299900, 219900, true, false, now() - interval '48 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 7, 299900, 219900, true, false, now() - interval '48 days', true
   from public.categories c where c.slug = 'bracelets'
   returning id
 )
@@ -367,9 +367,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Infinity Link Bracelet
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'infinity-link-bracelet', 'Infinity Link Bracelet', 'Interlocking infinity links on a fine chain with an adjustable extender. A thoughtful gift for someone who stays.', c.id, 'silver', '925', array['daily-wear', 'gifting']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    4.2, 219900, 159900, true, false, now() - interval '45 days', true
+    '', 4.2, 219900, 159900, true, false, now() - interval '45 days', true
   from public.categories c where c.slug = 'bracelets'
   returning id
 )
@@ -390,9 +390,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Classic Kada for Men
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'classic-kada-for-men', 'Classic Kada for Men', 'A solid fine-silver kada with a polished finish and softly rounded edges. Sized in Indian bangle sizes.', c.id, 'silver', '999', array['daily-wear', 'festive']::text[], array['men']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    28, 699900, 549900, true, false, now() - interval '42 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 28, 699900, 549900, true, false, now() - interval '42 days', true
   from public.categories c where c.slug = 'bracelets'
   returning id
 )
@@ -414,9 +414,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Traditional Ghungroo Payal (Pair)
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'traditional-ghungroo-payal-pair', 'Traditional Ghungroo Payal (Pair)', 'A pair of payals with rows of ghungroo that announce every step. A Rajasthani wedding favourite. Sold as a pair.', c.id, 'silver', '925', array['wedding', 'festive']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    32, 449900, 349900, true, true, now() - interval '39 days', true
+    'Exchange within 15 days of delivery for another piece of equal or higher value (unworn, with tags and invoice). Buy-back at 60% of the prevailing silver rate on net weight.', 32, 449900, 349900, true, true, now() - interval '39 days', true
   from public.categories c where c.slug = 'anklets'
   returning id
 )
@@ -438,9 +438,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Minimal Bead Anklet
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'minimal-bead-anklet', 'Minimal Bead Anklet', 'A single fine anklet with tiny polished beads. Light, comfortable and made for daily wear. Sold as a single piece.', c.id, 'silver', '925', array['daily-wear']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    2.8, 129900, 89900, true, false, now() - interval '36 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 2.8, 129900, 89900, true, false, now() - interval '36 days', true
   from public.categories c where c.slug = 'anklets'
   returning id
 )
@@ -461,9 +461,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Rajasthani Oxidised Payal (Pair)
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'rajasthani-oxidised-payal-pair', 'Rajasthani Oxidised Payal (Pair)', 'Broad oxidised payals with a traditional floral jaal pattern, finished by hand. Sold as a pair.', c.id, 'silver', '925', array['festive', 'wedding']::text[], array['women']::text[], 'Oxidised finish is part of the design — do not polish it off. Store dry in the pouch provided and keep away from moisture and perfume.',
-    26, 399900, 299900, true, false, now() - interval '33 days', true
+    '', 26, 399900, 299900, true, false, now() - interval '33 days', true
   from public.categories c where c.slug = 'anklets'
   returning id
 )
@@ -484,9 +484,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Butterfly Charm Anklet
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'butterfly-charm-anklet', 'Butterfly Charm Anklet', 'A dainty anklet with little butterfly charms and an adjustable chain. Sold as a single piece.', c.id, 'silver', '925', array['daily-wear', 'gifting']::text[], array['women', 'kids']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    3, 159900, 109900, true, false, now() - interval '30 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 3, 159900, 109900, true, false, now() - interval '30 days', true
   from public.categories c where c.slug = 'anklets'
   returning id
 )
@@ -508,16 +508,16 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Kundan-Style Necklace Set
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'kundan-style-necklace-set', 'Kundan-Style Necklace Set', 'A gold-plated sterling silver necklace with kundan-style stones and matching earrings. Wedding-ready, without the weight of gold.', c.id, 'silver', '925', array['wedding', 'festive']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    42, 1099900, 799900, true, true, now() - interval '27 days', true
+    'Gold-polish pieces: exchange within 7 days if unworn. Buy-back at 50% of the silver value; polish and labour are not refunded.', 42, 1099900, 799900, true, true, now() - interval '27 days', true
   from public.categories c where c.slug = 'sets'
   returning id
 )
 , vars as (
   insert into public.product_variants (product_id, sku, size, length, finish, mrp_paise, price_paise, stock, sort_order)
   select prod.id, v.* from prod, (values
-    ('HOG-SET-022', null, null, 'Gold Plated', null::bigint, null::bigint, 5, 0)
+    ('HOG-SET-022', null, null, 'Gold Polish', null::bigint, null::bigint, 5, 0)
   ) as v(sku, size, length, finish, mrp_paise, price_paise, stock, sort_order)
   returning 1
 )
@@ -530,9 +530,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Temple Coin Necklace Set
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'temple-coin-necklace-set', 'Temple Coin Necklace Set', 'An oxidised silver necklace of temple coins with deity motifs, paired with matching jhumkas. Heritage design, crafted for celebrations.', c.id, 'silver', '925', array['wedding', 'festive']::text[], array['women']::text[], 'Oxidised finish is part of the design — do not polish it off. Store dry in the pouch provided and keep away from moisture and perfume.',
-    48, 1199900, 899900, true, false, now() - interval '24 days', true
+    'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.', 48, 1199900, 899900, true, false, now() - interval '24 days', true
   from public.categories c where c.slug = 'sets'
   returning id
 )
@@ -552,9 +552,9 @@ select prod.id, i.path, i.alt, 800, 1000, i.sort_order from prod, (values
 -- Pearl Choker Set
 with prod as (
   insert into public.products (slug, name, description, category_id, metal, purity, occasions, genders, care_text,
-    weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
+    buyback_policy, weight_g, mrp_paise, price_paise, is_active, is_featured, published_at, is_demo)
   select 'pearl-choker-set', 'Pearl Choker Set', 'A layered pearl choker with sterling silver spacers and matching drop earrings. Effortless for receptions and evening events.', c.id, 'silver', '925', array['party', 'wedding', 'gifting']::text[], array['women']::text[], 'Store in the zip pouch provided to slow tarnish. Keep away from perfume, water and sanitiser. Wipe gently with a soft cloth after wearing.',
-    30, 799900, 599900, true, false, now() - interval '21 days', true
+    '', 30, 799900, 599900, true, false, now() - interval '21 days', true
   from public.categories c where c.slug = 'sets'
   returning id
 )
