@@ -164,6 +164,8 @@ Fixed prices only: each product has **MRP** and **selling price**; a variant may
 - **product_images** — `product_id, path, alt, sort_order, variant_id null`. `path` is a storage object path in `product-images`, or a site-relative `/demo/...` path for seed data.
 - View **product_listing** — effective min price/MRP across active variants, discount %, in-stock flag, primary + hover image; used by the filter RPC.
 - `/collections/:slug` resolves to a category slug or a metal value (`silver`); `/collections/all`.
+- **`list_products()` RPC** (security invoker, so RLS applies) serves collections, search, home rails and related products: filters/sort/paging + `total_count`. Price buckets and sort keys are mirrored in `shared/catalog.ts` (URL ↔ filter state); keep both in sync. Tested in `supabase/tests/catalogue.test.sql`.
+- Policy page text lives in `store_settings.policy_*` (markdown, drafts seeded by migration with `[TO CONFIRM]`), rendered by `src/components/Markdown.tsx` (no raw HTML).
 - Discount % = `round((mrp − price) / mrp × 100)`; filter buckets 10/20/30/50%+.
 - Popularity = units sold in paid orders (trigger) + featured boost.
 

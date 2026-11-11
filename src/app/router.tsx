@@ -9,6 +9,30 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       {
+        path: 'collections/:slug',
+        lazy: async () => ({ Component: (await import('@/features/catalog/CollectionPage')).CollectionPage }),
+      },
+      {
+        path: 'products/:slug',
+        lazy: async () => ({ Component: (await import('@/features/catalog/ProductPage')).ProductPage }),
+      },
+      {
+        path: 'search',
+        lazy: async () => ({ Component: (await import('@/features/catalog/SearchPage')).SearchPage }),
+      },
+      {
+        path: 'about',
+        lazy: async () => ({ Component: (await import('@/features/content/AboutPage')).AboutPage }),
+      },
+      {
+        path: 'contact',
+        lazy: async () => ({ Component: (await import('@/features/content/ContactPage')).ContactPage }),
+      },
+      {
+        path: 'policies/:slug',
+        lazy: async () => ({ Component: (await import('@/features/content/PolicyPage')).PolicyPage }),
+      },
+      {
         path: 'design/swatches',
         lazy: async () => ({ Component: (await import('@/pages/SwatchesPage')).SwatchesPage }),
       },

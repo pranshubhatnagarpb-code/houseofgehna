@@ -1,9 +1,10 @@
 import { Heart, Menu, Search, ShoppingBag, User } from 'lucide-react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useNavigate } from 'react-router'
 import { Logo } from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { CATEGORY_NAV, SITE } from '@/lib/site'
+import { useCategories } from '@/features/catalog/api'
+import { CATEGORY_NAV, SITE, type NavItem } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 function CountBadge({ count }: { count: number }) {
@@ -28,7 +29,15 @@ function IconLink({ to, label, children, count = 0 }: { to: string; label: strin
   )
 }
 
+/** Silver collection + active categories from the database (static list until loaded). */
+function useCategoryNav(): NavItem[] {
+  const { data } = useCategories()
+  if (!data?.length) return CATEGORY_NAV
+  return [CATEGORY_NAV[0]!, ...data.map((c) => ({ label: c.name, to: `/collections/${c.slug}` }))]
+}
+
 function MobileMenu() {
+  const nav = useCategoryNav()
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -42,7 +51,7 @@ function MobileMenu() {
           <Logo className="w-40" />
         </SheetHeader>
         <nav aria-label="Categories" className="flex-1 overflow-y-auto px-2 py-3">
-          {CATEGORY_NAV.map((item) => (
+          {nav.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -72,6 +81,8 @@ export function SiteHeader() {
   // Cart and wishlist counts are wired up in Phase 3.
   const cartCount = 0
   const wishlistCount = 0
+  const nav = useCategoryNav()
+  const navigate = useNavigate()
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
@@ -84,7 +95,15 @@ export function SiteHeader() {
           <Logo className="w-36 sm:w-44 lg:w-52" />
         </Link>
 
-        <form role="search" action="/search" className="relative hidden w-full max-w-xl justify-self-center lg:block">
+        <form
+          role="search"
+          action="/search"
+          onSubmit={(e) => {
+            e.preventDefault()
+            const q = new FormData(e.currentTarget).get('q')?.toString().trim() ?? ''
+            navigate(q ? `/search?q=${encodeURIComponent(q)}` : '/search')
+          }}
+          className="relative hidden w-full max-w-xl justify-self-center lg:block">
           <label htmlFor="site-search" className="sr-only">
             Search jewellery
           </label>
@@ -120,7 +139,7 @@ export function SiteHeader() {
 
       <nav aria-label="Categories" className="hidden border-t border-line lg:block">
         <ul className="container-page flex h-11 items-center justify-center gap-9">
-          {CATEGORY_NAV.map((item) => (
+          {nav.map((item) => (
             <li key={item.to}>
               <NavLink
                 to={item.to}

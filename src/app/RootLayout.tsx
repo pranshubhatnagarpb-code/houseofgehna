@@ -2,9 +2,10 @@ import { Outlet, ScrollRestoration } from 'react-router'
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
-import { SITE } from '@/lib/site'
+import { useStoreSettings } from '@/lib/store-settings'
 
 export function RootLayout() {
+  const { settings } = useStoreSettings()
   return (
     <div className="flex min-h-dvh flex-col">
       <a
@@ -13,7 +14,7 @@ export function RootLayout() {
       >
         Skip to content
       </a>
-      <AnnouncementBar messages={SITE.announcements} />
+      <AnnouncementBar messages={settings.announcement_messages} />
       <SiteHeader />
       <main id="main" className="flex-1">
         <Outlet />
