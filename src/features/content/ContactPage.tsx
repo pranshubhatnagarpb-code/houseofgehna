@@ -67,7 +67,7 @@ export function ContactPage() {
             </Row>
           )}
           <Row icon={Clock} title="Showroom hours">
-            <mark className="rounded bg-amber-100 px-1 text-amber-900">[TO CONFIRM]</mark>
+            {settings.showroom_hours}
           </Row>
           <Row icon={InstagramIcon} title="Instagram">
             <a href={settings.instagram_url} target="_blank" rel="noreferrer" className="hover:text-brand">

@@ -185,7 +185,7 @@ export function ProductPage() {
             </li>
             <li className="flex flex-col items-center gap-1.5">
               <RotateCcw className="size-5 text-brand" aria-hidden />
-              Buy-back &amp; exchange terms below
+              Buy-back terms below
             </li>
           </ul>
 
@@ -230,12 +230,12 @@ export function ProductPage() {
                 <p className="whitespace-pre-line">{product.care_text}</p>
               </Accordion>
             )}
-            <Accordion title="Buy-back & Exchange">
+            <Accordion title="Buy-back">
               {product.buyback_policy ? (
                 <Markdown source={product.buyback_policy} />
               ) : (
                 <p>
-                  Buy-back and exchange terms for this piece are explained before you buy. Call us on{' '}
+                  Buy-back terms for this piece are explained before you buy. Call us on{' '}
                   <a href={telHref(settings.phone)} className="text-brand underline underline-offset-4">
                     {settings.phone}
                   </a>
@@ -243,7 +243,7 @@ export function ProductPage() {
                 </p>
               )}
               <p className="mt-3 text-xs text-ink-muted">
-                These terms are saved with your order. Keep your invoice for buy-back or exchange.{' '}
+                These terms are saved with your order. Keep your invoice for buy-back. We do not offer returns or exchanges.{' '}
                 <Link to="/policies/returns" className="underline underline-offset-4">
                   Returns policy
                 </Link>

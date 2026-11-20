@@ -8,6 +8,10 @@ export const SITE = {
   showroomLine: 'Exclusive Showroom for Silver & Gold Polish Jewellery',
   signboardLine: 'Silver & Gold Polish Jewellery',
   gstin: '08AVLPJ7937R1ZH',
+  legalName: 'Pawan Jain',
+  showroomHours: 'Monday to Saturday, 12 pm – 8 pm · Sunday closed',
+  grievanceOfficer: { name: 'Pawan Jain', phone: '+91 99291 22529' },
+  foundedYear: 2021,
   address: {
     line1: '431 B, Bhopalpura Main Rd',
     line2: 'Near Lotus Showroom, Ashok Nagar',
@@ -51,7 +55,7 @@ export const FOOTER_HELP: NavItem[] = [
   { label: 'Contact us', to: '/contact' },
   { label: 'My orders', to: '/account/orders' },
   { label: 'Shipping policy', to: '/policies/shipping' },
-  { label: 'Returns & exchanges', to: '/policies/returns' },
+  { label: 'Returns & buy-back', to: '/policies/returns' },
 ]
 
 export const FOOTER_ABOUT: NavItem[] = [

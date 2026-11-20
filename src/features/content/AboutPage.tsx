@@ -9,34 +9,39 @@ import { useStoreSettings } from '@/lib/store-settings'
 
 export function AboutPage() {
   const { settings } = useStoreSettings()
-  usePageMeta('About us', 'House of Gehna is a silver and gold polish jewellery showroom in Ashok Nagar, Udaipur.')
+  usePageMeta('About us', 'Established in 2021, House of Gehna is a family-run silver and gold polish jewellery business in Ashok Nagar, Udaipur.')
 
   return (
     <>
       <section className="bg-ivory">
         <div className="container-page py-10 md:py-16">
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'About us' }]} />
-          <p className="mt-8 text-xs font-medium tracking-[0.22em] text-brand uppercase">{SITE.showroomLine}</p>
-          <h1 className="heading-caps mt-3 max-w-3xl text-4xl leading-tight md:text-6xl">Jewellery from the heart of Udaipur</h1>
+          <p className="mt-8 text-xs font-medium tracking-[0.22em] text-brand uppercase">Established in {SITE.foundedYear}</p>
+          <h1 className="heading-caps mt-3 max-w-4xl text-4xl leading-tight md:text-5xl">A family legacy, crafted with love</h1>
           <p className="mt-4 font-serif text-xl text-ink-muted italic">{SITE.tagline}</p>
         </div>
       </section>
 
+      {/* Client-supplied copy (Nov 2026). */}
       <section className="container-page grid gap-12 py-12 md:grid-cols-[1.3fr_1fr] md:py-16">
         <div className="space-y-5 text-[15px] leading-relaxed text-ink/90">
           <p>
-            House of Gehna is a jewellery showroom on Bhopalpura Main Road in Ashok Nagar, Udaipur. We bring together sterling silver
-            and gold polish jewellery, from light everyday pieces to heavy wedding sets, all chosen with the same care.
+            Established in {SITE.foundedYear}, House of Gehna began with a vision and a passion for jewellery, founded by our father,
+            whose love for the jewellery business laid the foundation of our journey.
+          </p>
+          <p>What started as a dream has grown into a family-run business built on trust, dedication and meaningful customer relationships.</p>
+          <p>
+            Inspired by tradition and embracing modern elegance, we bring you thoughtfully selected silver and gold polish jewellery for
+            every occasion.
           </p>
           <p>
-            Our customers come to us for honest purity, fair prices and pieces that feel special without feeling out of reach. Every
-            piece you see on this website is one you could also hold in our showroom. Each one comes with its own clear buy-back and
-            exchange terms, shown right on the product page.
+            For us, jewellery is not just about beautiful designs; it is about emotions, celebrations and memories that last forever.
           </p>
           <p>
-            Now we deliver the same jewellery to your door, anywhere in Rajasthan, free of charge, with a proper GST invoice on every
-            order. <mark className="rounded bg-amber-100 px-1 text-amber-900">[TO CONFIRM: year founded, family story, hallmarking]</mark>
+            As a family, we take pride in carrying forward his vision and building relationships with every customer who becomes a part
+            of our journey.
           </p>
+          <p className="font-serif text-2xl text-brand italic">House of Gehna – A Family Legacy, Crafted with Love.</p>
           <div className="flex flex-wrap gap-3 pt-2">
             <Button asChild size="xl">
               <Link to="/collections/all">Explore the collection</Link>

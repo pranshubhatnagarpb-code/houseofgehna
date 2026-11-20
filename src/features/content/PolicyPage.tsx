@@ -8,7 +8,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 
 const POLICIES = {
   shipping: { title: 'Shipping Policy', field: 'policy_shipping' },
-  returns: { title: 'Returns & Exchanges', field: 'policy_returns' },
+  returns: { title: 'Returns & Buy-back', field: 'policy_returns' },
   privacy: { title: 'Privacy Policy', field: 'policy_privacy' },
   terms: { title: 'Terms of Use', field: 'policy_terms' },
 } as const satisfies Record<string, { title: string; field: keyof StoreSettings }>

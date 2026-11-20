@@ -22,12 +22,12 @@ const CARE_925 =
 const CARE_OXI =
   'Oxidised finish is part of the design — do not polish it off. Store dry in the pouch provided and keep away from moisture and perfume.'
 
-// Buy-back / exchange terms differ per piece (client, Nov 2026). Demo wording only —
+// Buy-back terms differ per piece (buy-back only, no exchange) (client, Nov 2026). Demo wording only —
 // a few products are left blank to show the "ask us" fallback.
 const BUYBACK = [
-  'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice. Exchange against new jewellery at 90% of the silver value.',
-  'Exchange within 15 days of delivery for another piece of equal or higher value (unworn, with tags and invoice). Buy-back at 60% of the prevailing silver rate on net weight.',
-  'Gold-polish pieces: exchange within 7 days if unworn. Buy-back at 50% of the silver value; polish and labour are not refunded.',
+  'Buy-back at 70% of the prevailing silver rate on net silver weight, any time with the original invoice.',
+  'Buy-back at 60% of the prevailing silver rate on net weight, within 1 year of purchase, with the original invoice.',
+  'Gold-polish piece: buy-back at 50% of the silver value with the original invoice. Polish and labour charges are not refunded.',
   '',
 ]
 

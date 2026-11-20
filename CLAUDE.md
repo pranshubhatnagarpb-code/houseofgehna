@@ -21,7 +21,11 @@ Open items are tracked in §16 "Pending from client / CA". Until they are answer
 | Google rating | 4.9 ★ from 83 reviews — trust badge on Home and About (values editable in settings) |
 | Instagram | https://www.instagram.com/house_of_gehna_udaipur/ (81.4k followers, 1,615 posts — editable setting) |
 | State / GST state code | Rajasthan / 08 |
-| GSTIN | 08AVLPJ7937R1ZH (checksum valid; proprietorship — legal name = proprietor's name, pending) |
+| GSTIN | 08AVLPJ7937R1ZH (checksum valid; proprietorship) |
+| Legal name (proprietor) | Pawan Jain — invoices/terms show "Pawan Jain, trading as House of Gehna" |
+| Showroom hours | Monday to Saturday, 12 pm – 8 pm · Sunday closed (setting `showroom_hours`) |
+| Grievance officer | Pawan Jain, +91 99291 22529 (email not given) |
+| Established | 2021, family-run, founded by the owner's father (About copy supplied by client) |
 
 **Goal:** sell online, delivery restricted to Rajasthan. The shop sells **silver and gold-polish silver** jewellery only (client, Nov 2026). Other metals stay possible via admin `metal` values, but no copy should promise gold or gems.
 
@@ -36,8 +40,8 @@ Open items are tracked in §16 "Pending from client / CA". Until they are answer
 - Filters: category, price range, purity, occasion, gender, discount, in-stock. Multi-select, active chips, clear-all. Desktop sidebar / mobile bottom sheet. Filter state lives in the URL query string.
 - Sort: popularity, price low→high, price high→low, newest, discount.
 - Variants (size, length, colour/finish), each with its own stock and optional price override.
-- Product page: gallery, rating summary, reviews list, accordions (Description, Purity, Weight, Care, **Buy-back & Exchange**).
-- **Buy-back / exchange terms are per product** (client: every piece differs). `products.buyback_policy` is shown on the product page (empty → "call us" fallback) and snapshotted onto `order_items` at order time. The Returns policy page only covers damaged/wrong items and points to the product page for buy-back.
+- Product page: gallery, rating summary, reviews list, accordions (Description, Purity, Weight, Care, **Buy-back**).
+- **Buy-back only — no returns, no exchanges** (client, Nov 2026). Buy-back terms are **per product** (every piece differs). `products.buyback_policy` is shown on the product page (empty → "call us" fallback) and snapshotted onto `order_items` at order time. The Returns & Buy-back page covers buy-back, no returns/exchanges, and the **damaged product correction policy: report within 6 hours of delivery with a continuous, uninterrupted unboxing video**.
 - Wishlist: guests via localStorage; merged into the account on login.
 - Ratings on cards + product page; verified-buyer reviews, published only after admin approval.
 - Pincode checker on product page and cart (Rajasthan only) with estimated delivery text.
@@ -328,8 +332,7 @@ Route-level code splitting (admin and Razorpay never on storefront), WebP + `src
 
 ## 16. Pending from client / CA (build configurable until answered)
 
-- ~~GSTIN~~ received: 08AVLPJ7937R1ZH. **Legal name** (proprietor's name exactly as on the GST certificate) still pending; invoice format (`HOG/26-27/0001` approved); rounding mode; shipping tax treatment; credit notes (schema ready); optional buyer GSTIN field; confirm 3% and HSN 7113.
-- Returns: buy-back differs per product (answered → `products.buyback_policy`). Still pending: what happens with damaged-in-transit / wrong items, and timelines → Returns page keeps `[TO CONFIRM]`.
+- ~~GSTIN, legal name (Pawan Jain), returns, hours, grievance officer, About copy~~ answered. Still open: grievance officer **email** (optional); invoice format (`HOG/26-27/0001` approved); rounding mode; shipping tax treatment; credit notes (schema ready); optional buyer GSTIN field; confirm 3% and HSN 7113.
 - Logo subline answered (silver & gold polish). Logo/print files, permission for Instagram photos, GIVA screenshots → generated placeholders until then.
 - **Brand green**: owner picks Option A or B on the swatch page.
 

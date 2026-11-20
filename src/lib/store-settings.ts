@@ -15,6 +15,7 @@ export interface StoreSettings {
   phone: string
   contact_email: string | null
   default_eta_text: string
+  showroom_hours: string
   announcement_messages: string[]
   google_rating: number
   google_review_count: number
@@ -31,7 +32,7 @@ export interface StoreSettings {
 }
 
 const COLUMNS =
-  'store_name, legal_name, gstin, address_line, city, state, pincode, phone, contact_email, default_eta_text, ' +
+  'store_name, legal_name, gstin, address_line, city, state, pincode, phone, contact_email, default_eta_text, showroom_hours, ' +
   'announcement_messages, google_rating, google_review_count, google_maps_url, instagram_url, instagram_followers_text, ' +
   'grievance_officer_name, grievance_officer_email, grievance_officer_phone, ' +
   'policy_shipping, policy_returns, policy_privacy, policy_terms'
@@ -39,7 +40,7 @@ const COLUMNS =
 /** Used until the database answers (and if it cannot be reached). */
 export const FALLBACK_SETTINGS: StoreSettings = {
   store_name: SITE.name,
-  legal_name: SITE.name,
+  legal_name: SITE.legalName,
   gstin: SITE.gstin,
   address_line: `${SITE.address.line1}, ${SITE.address.line2}`,
   city: SITE.address.city,
@@ -48,15 +49,16 @@ export const FALLBACK_SETTINGS: StoreSettings = {
   phone: SITE.phoneDisplay,
   contact_email: null,
   default_eta_text: 'Delivered in 3–5 working days',
+  showroom_hours: SITE.showroomHours,
   announcement_messages: [...SITE.announcements],
   google_rating: SITE.googleRating,
   google_review_count: SITE.googleReviewCount,
   google_maps_url: SITE.mapsUrl,
   instagram_url: SITE.instagramUrl,
   instagram_followers_text: SITE.instagramFollowers,
-  grievance_officer_name: null,
+  grievance_officer_name: SITE.grievanceOfficer.name,
   grievance_officer_email: null,
-  grievance_officer_phone: null,
+  grievance_officer_phone: SITE.grievanceOfficer.phone,
   policy_shipping: '',
   policy_returns: '',
   policy_privacy: '',
