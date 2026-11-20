@@ -348,6 +348,13 @@ Route-level code splitting (admin and Razorpay never on storefront), WebP + `src
 - ~~GSTIN, legal name (Pawan Jain), returns, hours, grievance officer, About copy~~ answered. Still open: grievance officer **email** (optional); invoice format (`HOG/26-27/0001` approved); rounding mode; shipping tax treatment; credit notes (schema ready); optional buyer GSTIN field; confirm 3% and HSN 7113.
 - Logo: owner approved the generated wordmark (no separate logo files coming). **Instagram photos: permission granted** — use them for banners/category tiles/products once the image files are supplied (downloaded by the developer/owner, not hot-linked).
 
+### Pending from developer (setup, not code)
+- **Razorpay**: client's test Key ID + Secret → `supabase secrets set`; confirm account KYC/activation; then deploy functions (`supabase functions deploy`), register webhook (`/functions/v1/razorpay-webhook`, events `payment.captured`, `order.paid`, `payment.failed`) and set `RAZORPAY_WEBHOOK_SECRET`; run one end-to-end test payment.
+- **Resend**: account + `RESEND_API_KEY`; `EMAIL_FROM` once the client's domain is verified (until then Resend's test sender only reaches the account owner).
+- **GitHub**: private repo + remote; push `main`.
+- **Netlify**: site from the repo; env `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `SITE_URL` (scope Builds **and** Functions); disable branch deploys/previews (§12).
+- Done 20 Nov 2026: admin logins created in Supabase Auth — owner (store email) and developer (SynioAI); roles granted in `admin_users`.
+
 ## 17. Accounts
 
 Razorpay: client's account (settles to his ICICI account). Supabase + Netlify: developer's accounts.
