@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import type { ListingProduct } from '@/features/catalog/api'
 import { QuickAdd } from '@/features/cart/QuickAdd'
 import { WishlistButton } from '@/features/wishlist/WishlistButton'
-import { imageUrl } from '@/lib/images'
+import { imageSrcSet, imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { Price } from './Price'
 import { RatingChip } from './RatingChip'
@@ -22,6 +22,8 @@ export function ProductCard({ product: p, priority = false }: ProductCardProps) 
           {primary ? (
             <img
               src={imageUrl(primary)}
+              srcSet={imageSrcSet(primary)}
+              sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
               alt={p.image_alts[0] || p.name}
               width={800}
               height={1000}

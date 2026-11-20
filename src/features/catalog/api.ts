@@ -6,6 +6,7 @@ import { getSupabase } from '@/lib/supabase'
 // ── Types (hand-written until `supabase gen types` runs against the project) ───
 
 export interface Category {
+  id: string
   slug: string
   name: string
   description: string
@@ -104,7 +105,7 @@ export const PAGE_SIZE = 24
 async function fetchCategories(): Promise<Category[]> {
   const { data, error } = await getSupabase()
     .from('categories')
-    .select('slug, name, description, banner_path, sort_order')
+    .select('id, slug, name, description, banner_path, sort_order')
     .order('sort_order')
     .overrideTypes<Category[], { merge: false }>()
   if (error) throw error

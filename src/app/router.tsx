@@ -44,4 +44,30 @@ export const router = createBrowserRouter([
       { path: '*', element: <NotFoundPage /> },
     ],
   },
+  // Admin: separate lazy bundle, never loaded by shoppers.
+  {
+    path: 'admin/login',
+    HydrateFallback: () => null,
+    lazy: async () => ({ Component: (await import('@/features/admin/LoginPage')).LoginPage }),
+  },
+  {
+    path: 'admin/reset-password',
+    lazy: async () => ({ Component: (await import('@/features/admin/LoginPage')).ResetPasswordPage }),
+  },
+  {
+    path: 'admin',
+    HydrateFallback: () => null,
+    lazy: async () => ({ Component: (await import('@/features/admin/AdminLayout')).AdminLayout }),
+    children: [
+      { index: true, lazy: async () => ({ Component: (await import('@/features/admin/DashboardPage')).DashboardPage }) },
+      { path: 'orders', lazy: async () => ({ Component: (await import('@/features/admin/OrdersPage')).OrdersPage }) },
+      { path: 'orders/:id', lazy: async () => ({ Component: (await import('@/features/admin/OrderDetailPage')).OrderDetailPage }) },
+      { path: 'products', lazy: async () => ({ Component: (await import('@/features/admin/ProductsPage')).ProductsPage }) },
+      { path: 'products/:id', lazy: async () => ({ Component: (await import('@/features/admin/ProductEditPage')).ProductEditPage }) },
+      { path: 'reviews', lazy: async () => ({ Component: (await import('@/features/admin/ReviewsPage')).ReviewsPage }) },
+      { path: 'categories', lazy: async () => ({ Component: (await import('@/features/admin/CategoriesPage')).CategoriesPage }) },
+      { path: 'pincodes', lazy: async () => ({ Component: (await import('@/features/admin/PincodesPage')).PincodesPage }) },
+      { path: 'settings', lazy: async () => ({ Component: (await import('@/features/admin/SettingsPage')).SettingsPage }) },
+    ],
+  },
 ])

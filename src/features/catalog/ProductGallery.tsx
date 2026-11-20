@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { imageUrl } from '@/lib/images'
+import { imageSrcSet, imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import type { ProductImage } from './api'
 
@@ -53,6 +53,8 @@ export function ProductGallery({ images, name }: { images: ProductImage[]; name:
             <img
               key={img.id}
               src={imageUrl(img.path)}
+              srcSet={imageSrcSet(img.path)}
+              sizes="(min-width: 768px) 50vw, 100vw"
               alt={img.alt || `${name}, photo ${i + 1}`}
               width={img.width ?? 800}
               height={img.height ?? 1000}
