@@ -337,4 +337,5 @@ Route-level code splitting (admin and Razorpay never on storefront), WebP + `src
 
 ## 17. Accounts
 
-Razorpay: client's account (settles to his ICICI account). Supabase + Netlify: developer's accounts. Domain: client's registrar. GitHub: private repo.
+Razorpay: client's account (settles to his ICICI account). Supabase + Netlify: developer's accounts.
+Supabase project: **House of Gehna**, ref `hovvkigyxttmcbkqnivy`, region **ap-south-1 (Mumbai)**, org SynioAI; linked with the CLI (`supabase db push` applies migrations; `supabase db query --linked -f <file>` runs seed/tests). All migrations + demo seed applied 20 Nov 2026; RLS/catalogue/settings tests pass on it. Local env: `.env.local` (gitignored) holds the URL + publishable key. Domain: client's registrar. GitHub: private repo.
