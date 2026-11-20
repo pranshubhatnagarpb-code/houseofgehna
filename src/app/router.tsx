@@ -6,6 +6,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 export const router = createBrowserRouter([
   {
     element: <RootLayout />,
+    HydrateFallback: () => null,
     children: [
       { index: true, element: <HomePage /> },
       {
@@ -19,6 +20,14 @@ export const router = createBrowserRouter([
       {
         path: 'search',
         lazy: async () => ({ Component: (await import('@/features/catalog/SearchPage')).SearchPage }),
+      },
+      {
+        path: 'wishlist',
+        lazy: async () => ({ Component: (await import('@/features/wishlist/WishlistPage')).WishlistPage }),
+      },
+      {
+        path: 'checkout',
+        lazy: async () => ({ Component: (await import('@/features/checkout/CheckoutPage')).CheckoutPage }),
       },
       {
         path: 'about',

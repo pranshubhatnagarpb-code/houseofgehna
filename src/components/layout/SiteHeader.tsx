@@ -4,6 +4,8 @@ import { Logo } from '@/components/Logo'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import { useCategories } from '@/features/catalog/api'
+import { cartDrawer, useCartCount } from '@/features/cart/cart-store'
+import { useWishlist } from '@/features/wishlist/wishlist-store'
 import { CATEGORY_NAV, SITE, type NavItem } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
@@ -78,9 +80,8 @@ function MobileMenu() {
 }
 
 export function SiteHeader() {
-  // Cart and wishlist counts are wired up in Phase 3.
-  const cartCount = 0
-  const wishlistCount = 0
+  const cartCount = useCartCount()
+  const wishlistCount = useWishlist().length
   const nav = useCategoryNav()
   const navigate = useNavigate()
 
@@ -131,9 +132,15 @@ export function SiteHeader() {
           <IconLink to="/wishlist" label="Wishlist" count={wishlistCount}>
             <Heart className="size-5" />
           </IconLink>
-          <IconLink to="/cart" label="Cart" count={cartCount}>
+          <button
+            type="button"
+            onClick={cartDrawer.open}
+            aria-label={cartCount > 0 ? `Bag (${cartCount} items)` : 'Bag'}
+            className="relative inline-flex size-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-brand-tint"
+          >
             <ShoppingBag className="size-5" />
-          </IconLink>
+            <CountBadge count={cartCount} />
+          </button>
         </div>
       </div>
 

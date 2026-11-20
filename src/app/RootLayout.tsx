@@ -2,6 +2,7 @@ import { Outlet, ScrollRestoration } from 'react-router'
 import { AnnouncementBar } from '@/components/layout/AnnouncementBar'
 import { SiteFooter } from '@/components/layout/SiteFooter'
 import { SiteHeader } from '@/components/layout/SiteHeader'
+import { CartDrawer } from '@/features/cart/CartDrawer'
 import { useStoreSettings } from '@/lib/store-settings'
 
 export function RootLayout() {
@@ -20,6 +21,7 @@ export function RootLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <CartDrawer />
       <ScrollRestoration />
     </div>
   )

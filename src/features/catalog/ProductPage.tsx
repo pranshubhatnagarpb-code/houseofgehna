@@ -136,7 +136,7 @@ export function ProductPage() {
   }
 
   return (
-    <div className="container-page py-6 md:py-8">
+    <div className="container-page pt-6 pb-28 md:py-8">
       <Breadcrumbs
         items={[
           { label: 'Home', to: '/' },

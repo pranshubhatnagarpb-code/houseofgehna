@@ -1,5 +1,7 @@
 import { Link } from 'react-router'
 import type { ListingProduct } from '@/features/catalog/api'
+import { QuickAdd } from '@/features/cart/QuickAdd'
+import { WishlistButton } from '@/features/wishlist/WishlistButton'
 import { imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
 import { Price } from './Price'
@@ -58,6 +60,7 @@ export function ProductCard({ product: p, priority = false }: ProductCardProps) 
           </span>
         )}
       </Link>
+      <WishlistButton productId={p.id} name={p.name} className="absolute top-2 right-2" />
       <div className="mt-2.5 flex flex-1 flex-col gap-1">
         <RatingChip avg={p.rating_avg} count={p.rating_count} className="self-start" />
         <h3 className="line-clamp-2 font-sans text-[13px] leading-snug font-normal text-ink sm:text-sm">
@@ -66,6 +69,7 @@ export function ProductCard({ product: p, priority = false }: ProductCardProps) 
           </Link>
         </h3>
         <Price pricePaise={p.price_paise} mrpPaise={p.mrp_paise} discountPercent={p.discount_percent} className="mt-auto" />
+        <QuickAdd product={p} />
       </div>
     </article>
   )

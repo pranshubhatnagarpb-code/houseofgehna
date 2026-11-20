@@ -223,8 +223,8 @@ Fixed prices only: each product has **MRP** and **selling price**; a variant may
 ### Pincode (`shared/pincode.ts`, mirrored by SQL `is_serviceable()`)
 6 digits → must be 301001–345999 (allow entries cannot override) → deny list blocks → otherwise serviceable. ETA = pincode `eta_text` ?? settings default. Checkout state is locked to Rajasthan; `create-order` re-checks pincode + state server-side.
 
-### Cart
-localStorage `{variantId, qty}[]`; prices/stock re-fetched on drawer open and at checkout.
+### Cart, wishlist, pincode (Phase 3)
+localStorage `hog-cart-v1` `{variantId, qty}[]` (max 10/line, capped at stock); prices/stock re-fetched from the DB every time the drawer opens, missing/hidden variants dropped, quantities clamped to live stock. Wishlist `hog-wishlist-v1` (product ids). Last pincode `hog-pincode-v1`, reused by checkout. Pincode checker reads the `pincodes` row and applies `shared/pincode.ts` (same rules as the server). Stores built on `src/lib/local-store.ts` (cross-tab, survives blocked storage).
 
 ### Checkout (single page)
 Contact → address (pincode first) → review & pay. Optional buyer GSTIN field shown only when `collect_buyer_gstin` is on.
