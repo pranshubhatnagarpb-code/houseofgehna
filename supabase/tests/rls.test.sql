@@ -237,7 +237,7 @@ begin
   perform public._assert((select count(*) from public.order_status_events
                           where order_id = '10000000-0000-0000-0000-000000000001') = 4, 'status changes audited');
 
-  insert into storage.objects (bucket_id, name) values ('product-images', 'ok.webp');
+  insert into storage.objects (bucket_id, name) values ('site', 'banner.webp');  -- product photos are developer-only (roles.test.sql)
 end $$;
 reset role;
 

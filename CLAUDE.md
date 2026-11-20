@@ -25,6 +25,7 @@ Open items are tracked in §16 "Pending from client / CA". Until they are answer
 | Legal name (proprietor) | Pawan Jain — invoices/terms show "Pawan Jain, trading as House of Gehna" |
 | Showroom hours | Monday to Saturday, 12 pm – 8 pm · Sunday closed (setting `showroom_hours`) |
 | Grievance officer | Pawan Jain, +91 99291 22529 (email not given) |
+| Store email | hgehnajewellers@gmail.com — shown on site, receives new-order alerts; also the owner's admin login |
 | Established | 2021, family-run, founded by the owner's father (About copy supplied by client) |
 
 **Goal:** sell online, delivery restricted to Rajasthan. The shop sells **silver and gold-polish silver** jewellery only (client, Nov 2026). Other metals stay possible via admin `metal` values, but no copy should promise gold or gems.
@@ -189,7 +190,8 @@ Fixed prices only: each product has **MRP** and **selling price**; a variant may
 ### Operations
 - **pincodes** — `pincode pk, rule ('allow'|'deny'), eta_text, note`; check constraint keeps allow entries within 301001–345999.
 - **settings** — single row (`id = 1`): store & legal name, GSTIN, address, state code, invoice prefix, credit-note prefix, `gst_rounding ('line'|'invoice')`, `collect_buyer_gstin`, shipping flat fee (default 0) + shipping HSN/SAC + shipping GST rate, default ETA text, announcement messages, Google rating/count/URL, Instagram URL/followers text, contact email, owner notification email, grievance officer name/email/phone, policy markdown. Public fields exposed via view **public_settings**.
-- **admin_users** — `user_id pk, role ('owner'|'staff')`. `is_admin()` / `is_owner()` security definer helpers.
+- **admin_users** — `user_id pk, role ('developer'|'owner'|'staff')`. `is_admin()` / `is_owner()` (owner or developer) / `is_developer()` security definer helpers.
+- **Catalogue upload is developer-only (commercial: product uploads are billed to the client at ₹1,000 per slot of 10).** Only `developer` (SynioAI) can insert/delete/publish products and variants, and write `product_images` / the `product-images` bucket. Owner/staff may update only: products `price_paise, mrp_paise, is_featured, description, care_text, buyback_policy`; variants `stock, price_paise, mrp_paise` (trigger `guard_catalogue_update`). Owner manages owner/staff admins but can never create, change or remove a developer. Tested in `supabase/tests/roles.test.sql`. The admin UI must hide add/delete/publish/photo controls for non-developers.
 
 ### Storage buckets
 `product-images` (public read, admin write) · `site` (public read, admin write) · `invoices` (private; access only via `get-invoice` signed URLs, 5-minute expiry).
@@ -255,7 +257,7 @@ Contact → address (pincode first) → review & pay. Optional buyer GSTIN field
 
 ## 10. Admin panel
 
-Big touch targets, plain words, one task per screen, mobile-first, confirm destructive actions. `/admin`, lazy-loaded, guarded by `is_admin()`. Login: **email + password**; staff added via `admin_users`.
+Big touch targets, plain words, one task per screen, mobile-first, confirm destructive actions. `/admin`, lazy-loaded, guarded by `is_admin()`. Login: **email + password**; staff added via `admin_users`. **Owner sees no add/delete/publish/photo-upload controls for products** (see §6 admin_users); those screens appear only for the developer role.
 
 1. **Dashboard:** today's orders & revenue, orders to pack/ship, low stock, pending reviews.
 2. **Orders:** status tabs, search; detail with items, address (copy), status buttons, courier/tracking, mark refunded, invoice download, resend emails, note.
