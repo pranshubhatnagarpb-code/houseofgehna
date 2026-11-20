@@ -14,7 +14,7 @@ cp .env.example .env.local        # fill in VITE_SUPABASE_URL and VITE_SUPABASE_
 npm run dev                       # http://localhost:5173
 ```
 
-The Phase 1 shell (home page, header, footer, `/design/swatches`) runs without Supabase.
+Shop pages read from Supabase, so set up the database first (below). Without it the shell still renders, with loading/error states.
 
 ## Scripts
 

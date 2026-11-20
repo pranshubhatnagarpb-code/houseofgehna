@@ -2,15 +2,12 @@
  * House of Gehna design tokens. Components use these via Tailwind
  * (bg-brand, text-ink, border-line…) — never raw hex values.
  *
- * Brand green is pending the owner's choice on /design/swatches:
- *   Option A — banner-matched (#33412B), sampled from reference/brand-green-banner.jpeg
- *   Option B — richer bottle green (#0F3D2E)
- * To lock in the choice, copy that option's values into :root and delete the
- * [data-brand] blocks.
+ * Brand green chosen by the owner (Nov 2026): banner-matched #33412B,
+ * sampled from reference/brand-green-banner.jpeg.
  */
 
 :root {
-  /* Brand — Option A (current default) */
+  /* Brand green */
   --brand: #33412b;
   --brand-deep: #212d17;
   --brand-hover: #3b4a36;
@@ -26,15 +23,8 @@
   --ivory: #faf8f4;
 }
 
-/*
- * shadcn/ui semantic tokens. Re-declared on every brand scope because a var()
- * reference is resolved where it is declared — otherwise --primary would keep
- * :root's green inside a .brand-b panel.
- */
-:root,
-[data-brand],
-.brand-a,
-.brand-b {
+/* shadcn/ui semantic tokens, mapped onto the brand tokens above. */
+:root {
   --background: var(--paper);
   --foreground: var(--ink);
   --card: var(--paper);
@@ -54,22 +44,4 @@
   --input: #d9d9d5;
   --ring: var(--brand);
   --radius: 0.375rem;
-}
-
-[data-brand='a'],
-.brand-a {
-  --brand: #33412b;
-  --brand-deep: #212d17;
-  --brand-hover: #3b4a36;
-  --brand-tint: #eff0ee;
-  --brand-tint-2: #e0e2df;
-}
-
-[data-brand='b'],
-.brand-b {
-  --brand: #0f3d2e;
-  --brand-deep: #082a1f;
-  --brand-hover: #1a4d3b;
-  --brand-tint: #ecf2ef;
-  --brand-tint-2: #d5e3dc;
 }

@@ -32,10 +32,6 @@ export const router = createBrowserRouter([
         path: 'policies/:slug',
         lazy: async () => ({ Component: (await import('@/features/content/PolicyPage')).PolicyPage }),
       },
-      {
-        path: 'design/swatches',
-        lazy: async () => ({ Component: (await import('@/pages/SwatchesPage')).SwatchesPage }),
-      },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

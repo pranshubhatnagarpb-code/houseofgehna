@@ -116,17 +116,17 @@ Coupons, multi-state shipping, Shiprocket/courier APIs, COD, blog, multi-languag
 **Feel:** clean, premium, mobile-first, restrained. GIVA's silver collection is a *structural* reference only — never reuse GIVA images, copy, icons or branding.
 
 ### Colour tokens
-**Brand green is pending the owner's pick on `/design/swatches`** (noindex; not linked). Both options are token sets in `src/styles/tokens.css` (`[data-brand='a'|'b']`); the page can preview either across the whole site (stored in that browser only, `src/app/brand-preview.ts`). Option A is the current default. When decided: copy the chosen values into `:root`, delete the `[data-brand]` blocks, the swatch page and `brand-preview.ts`, and rerun `BRAND_GREEN=<hex> npm run logo` for the favicon.
+**Brand green chosen by the owner (Nov 2026): the banner-matched green** (former Option A). Values live in `:root` in `src/styles/tokens.css`; the swatch page and preview switch were removed.
 
-| Token | Option A — banner-matched | Option B — richer bottle green |
-|---|---|---|
-| `--brand` | `#33412B` | `#0F3D2E` |
-| `--brand-deep` | `#212D17` | `#082A1F` |
-| `--brand-hover` | `#3B4A36` | `#1A4D3B` |
-| `--brand-tint` | `#EFF0EE` | `#ECF2EF` |
-| `--brand-tint-2` | `#E0E2DF` | `#D5E3DC` |
+| Token | Value |
+|---|---|
+| `--brand` | `#33412B` |
+| `--brand-deep` | `#212D17` |
+| `--brand-hover` | `#3B4A36` |
+| `--brand-tint` | `#EFF0EE` |
+| `--brand-tint-2` | `#E0E2DF` |
 
-Fixed tokens: `--logo-red #A3262A` (provisional, **logo and sale badges only**; signboard photo is sepia-filtered, raw sample `#823628`), `--ink #1A1A1A`, `--ink-muted #6B6B6B`, `--line #E7E7E4`, `--paper #FFFFFF`, `--ivory #FAF8F4`. Tokens live in `src/styles/tokens.css`; shadcn semantic tokens are re-declared on each brand scope (a `var()` resolves where it is declared). Rating chips use brand green with a white star. Tokens are CSS variables mapped into Tailwind/shadcn; **no raw hex in components**.
+Fixed tokens: `--logo-red #A3262A` (provisional, **logo and sale badges only**; signboard photo is sepia-filtered, raw sample `#823628`), `--ink #1A1A1A`, `--ink-muted #6B6B6B`, `--line #E7E7E4`, `--paper #FFFFFF`, `--ivory #FAF8F4`. Tokens live in `src/styles/tokens.css`; shadcn semantic tokens map onto them. Rating chips use brand green with a white star. Tokens are CSS variables mapped into Tailwind/shadcn; **no raw hex in components**.
 
 **Surfaces:** white header; **green announcement bar**; **green footer** (white logo); white page backgrounds; green for buttons and accents.
 
@@ -309,7 +309,7 @@ Route-level code splitting (admin and Razorpay never on storefront), WebP + `src
 
 | # | Phase | Deliverables |
 |---|---|---|
-| 1 | Setup, design system, logo, schema | repo, Vite/TS/Tailwind/shadcn, tokens & fonts, swatch page, logo SVGs + component, shell (announcement bar, header, footer), migrations + RLS + SQL functions, seed + placeholder images, purge script, `.env.example`, `netlify.toml`, robots guard, Vitest for `shared/` |
+| 1 | Setup, design system, logo, schema | repo, Vite/TS/Tailwind/shadcn, tokens & fonts, logo SVGs + component, shell (announcement bar, header, footer), migrations + RLS + SQL functions, seed + placeholder images, purge script, `.env.example`, `netlify.toml`, robots guard, Vitest for `shared/` |
 | 2 | Catalogue | Home, collections, filters/chips/sort (URL-synced), product page, search, About/Contact/policies (with `[TO CONFIRM]`) |
 | 3 | Cart, wishlist, pincode | Cart drawer, localStorage cart & wishlist, pincode checker |
 | 4 | Auth, checkout, Razorpay, emails | Magic link + Google, wishlist merge, checkout, `create-order`, `verify-payment`, `razorpay-webhook`, confirmation (token link), My Orders, reviews, `send-order-emails` (Resend) |
@@ -333,8 +333,7 @@ Route-level code splitting (admin and Razorpay never on storefront), WebP + `src
 ## 16. Pending from client / CA (build configurable until answered)
 
 - ~~GSTIN, legal name (Pawan Jain), returns, hours, grievance officer, About copy~~ answered. Still open: grievance officer **email** (optional); invoice format (`HOG/26-27/0001` approved); rounding mode; shipping tax treatment; credit notes (schema ready); optional buyer GSTIN field; confirm 3% and HSN 7113.
-- Logo subline answered (silver & gold polish). Logo/print files, permission for Instagram photos, GIVA screenshots → generated placeholders until then.
-- **Brand green**: owner picks Option A or B on the swatch page.
+- Logo: owner approved the generated wordmark (no separate logo files coming). **Instagram photos: permission granted** — use them for banners/category tiles/products once the image files are supplied (downloaded by the developer/owner, not hot-linked).
 
 ## 17. Accounts
 
