@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router'
+import { createBrowserRouter, Navigate } from 'react-router'
 import { RootLayout } from './RootLayout'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
@@ -33,6 +33,8 @@ export const router = createBrowserRouter([
         path: 'order/:orderNumber',
         lazy: async () => ({ Component: (await import('@/features/checkout/OrderPage')).OrderPage }),
       },
+      // Customer sign-in comes later; until then the account area is "My orders".
+      { path: 'account', element: <Navigate to="/account/orders" replace /> },
       {
         path: 'account/orders',
         lazy: async () => ({ Component: (await import('@/features/checkout/MyOrdersPage')).MyOrdersPage }),

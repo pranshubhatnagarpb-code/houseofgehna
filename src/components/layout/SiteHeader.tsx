@@ -125,7 +125,7 @@ export function SiteHeader() {
             </IconLink>
           </span>
           <span className="hidden sm:contents">
-            <IconLink to="/account" label="Account">
+            <IconLink to="/account/orders" label="My orders">
               <User className="size-5" />
             </IconLink>
           </span>
