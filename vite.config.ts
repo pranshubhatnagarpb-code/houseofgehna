@@ -13,6 +13,6 @@ export default defineConfig({
     },
   },
   test: {
-    include: ['shared/**/*.test.ts', 'src/**/*.test.{ts,tsx}'],
+    include: ['shared/**/*.test.ts', 'src/**/*.test.{ts,tsx}', 'netlify/**/*.test.ts'],
   },
 })

@@ -30,7 +30,7 @@
 [context.branch-deploy.environment]
   SITE_INDEXABLE = "false"
 
-# SPA fallback (edge functions for link previews run before this in Phase 6).
+# SPA fallback. Edge functions (netlify/edge-functions: link-preview, sitemap) run first.
 [[redirects]]
   from = "/*"
   to = "/index.html"
