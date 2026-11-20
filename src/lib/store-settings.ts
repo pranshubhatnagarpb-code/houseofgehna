@@ -16,6 +16,7 @@ export interface StoreSettings {
   contact_email: string | null
   default_eta_text: string
   showroom_hours: string
+  collect_buyer_gstin: boolean
   announcement_messages: string[]
   google_rating: number
   google_review_count: number
@@ -32,7 +33,7 @@ export interface StoreSettings {
 }
 
 const COLUMNS =
-  'store_name, legal_name, gstin, address_line, city, state, pincode, phone, contact_email, default_eta_text, showroom_hours, ' +
+  'store_name, legal_name, gstin, address_line, city, state, pincode, phone, contact_email, default_eta_text, showroom_hours, collect_buyer_gstin, ' +
   'announcement_messages, google_rating, google_review_count, google_maps_url, instagram_url, instagram_followers_text, ' +
   'grievance_officer_name, grievance_officer_email, grievance_officer_phone, ' +
   'policy_shipping, policy_returns, policy_privacy, policy_terms'
@@ -50,6 +51,7 @@ export const FALLBACK_SETTINGS: StoreSettings = {
   contact_email: null,
   default_eta_text: 'Delivered in 3–5 working days',
   showroom_hours: SITE.showroomHours,
+  collect_buyer_gstin: false,
   announcement_messages: [...SITE.announcements],
   google_rating: SITE.googleRating,
   google_review_count: SITE.googleReviewCount,

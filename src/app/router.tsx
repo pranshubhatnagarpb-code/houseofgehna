@@ -30,6 +30,14 @@ export const router = createBrowserRouter([
         lazy: async () => ({ Component: (await import('@/features/checkout/CheckoutPage')).CheckoutPage }),
       },
       {
+        path: 'order/:orderNumber',
+        lazy: async () => ({ Component: (await import('@/features/checkout/OrderPage')).OrderPage }),
+      },
+      {
+        path: 'account/orders',
+        lazy: async () => ({ Component: (await import('@/features/checkout/MyOrdersPage')).MyOrdersPage }),
+      },
+      {
         path: 'about',
         lazy: async () => ({ Component: (await import('@/features/content/AboutPage')).AboutPage }),
       },

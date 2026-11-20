@@ -401,3 +401,31 @@ s3_secret_key = "env(S3_SECRET_KEY)"
 # declarative_schema_path = "./database"
 # JSON string passed through to pg-delta SQL formatting.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
+
+# ── Edge Functions ───────────────────────────────────────────────────────────────
+# verify_jwt = false: browser calls come from guests with the publishable key (not a JWT);
+# each function authorises the caller itself (token link, own order, or admin role).
+
+[functions.create-order]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.verify-payment]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.razorpay-webhook]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.get-invoice]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.generate-invoice]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+[functions.send-order-emails]
+verify_jwt = false
+import_map = "./functions/deno.json"

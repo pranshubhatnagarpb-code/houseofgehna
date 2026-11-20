@@ -239,6 +239,16 @@ Contact → address (pincode first) → review & pay. Optional buyer GSTIN field
 7. Refunds: manual in Razorpay dashboard → admin "Mark as refunded" (`payment_status='refunded'`, status `cancelled`, `refunded_at`, note).
 8. Confirmation page polls until `paid`; the frontend never decides payment state.
 
+### Implementation notes (Phases 4–6, Nov 2026)
+- Edge Functions import `shared/*.ts` directly (relative paths, `.ts` extensions). `supabase/functions/deno.json` is the import map (`zod`, `@supabase/supabase-js`, `pdf-lib`, `@pdf-lib/fontkit` pinned) with `nodeModulesDir: none`; type-check with `npx -y deno@2 check --config supabase/functions/deno.json supabase/functions/*/index.ts`.
+- All functions have `verify_jwt = false` (guests call with the publishable key, which is not a JWT); each function authorises the caller itself: order token, own signed-in order, or `admin_users` role.
+- `create_pending_order(order jsonb, items jsonb)` (service role only) inserts order + lines atomically and re-checks that lines sum to the subtotal; `set_razorpay_order()` attaches the Razorpay id. Tested in `supabase/tests/orders.test.sql`.
+- Order lines/GST are built by `shared/order-lines.ts` from live DB rows (unit-tested); Razorpay HMAC checks in `shared/razorpay.ts` (Web Crypto, RFC 4231 vector tested).
+- After payment (`verify-payment` or webhook, whichever first): `mark_order_paid()` → `afterPaid()` = invoice PDF then emails, each independent and retryable from admin.
+- Invoice PDF: `shared/invoice-pdf.ts` (pdf-lib) with subset Noto Sans (OFL, Latin + ₹) embedded as base64 in `shared/invoice-fonts.ts`; prints each item's buy-back terms snapshot. Stored as `invoices/<number>.pdf`; `get-invoice` returns 5-minute signed URLs.
+- Guest order history: `hog-orders-v1` in localStorage lists orders placed on that device (`/account/orders`); every order is reachable via `/order/<number>?t=<token>` from the email.
+- Extra function secrets: `EMAIL_FROM` (verified Resend sender), `SITE_URL` (links in emails). Service key read from `SERVICE_KEY` → `SUPABASE_SECRET_KEYS` → `SUPABASE_SERVICE_ROLE_KEY`.
+
 ### Order statuses
 `placed → paid → packed → shipped → delivered`; `cancelled` from any state before `delivered`. `shipped` requires courier + tracking number.
 
