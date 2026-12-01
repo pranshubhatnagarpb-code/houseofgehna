@@ -1,5 +1,5 @@
 import { X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { ListingProduct } from '@/features/catalog/api'
 import { variantLabel, type VariantLike } from '@/features/catalog/variants'
 import { getSupabase } from '@/lib/supabase'
@@ -21,6 +21,24 @@ export function QuickAdd({ product }: { product: ListingProduct }) {
   const [variants, setVariants] = useState<VariantLike[] | null>(null)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
+  const rootRef = useRef<HTMLDivElement>(null)
+  const open = variants !== null
+
+  // While the picker is open: Esc or a tap outside closes it; focus moves to the first option.
+  useEffect(() => {
+    if (!open) return
+    rootRef.current?.querySelector<HTMLButtonElement>('[data-option]:not(:disabled)')?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setVariants(null)
+    const onDown = (e: PointerEvent) => {
+      if (!rootRef.current?.contains(e.target as Node)) setVariants(null)
+    }
+    document.addEventListener('keydown', onKey)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.removeEventListener('pointerdown', onDown)
+    }
+  }, [open])
 
   if (!product.in_stock) return null
 
@@ -46,17 +64,19 @@ export function QuickAdd({ product }: { product: ListingProduct }) {
   }
 
   return (
-    <>
+    <div ref={rootRef} className="relative">
       <button
         type="button"
-        onClick={start}
+        onClick={() => (open ? setVariants(null) : void start())}
+        aria-expanded={open}
         disabled={busy}
         className="mt-2 h-9 w-full rounded-md border border-brand/40 text-xs font-semibold tracking-[0.12em] text-brand uppercase transition-colors hover:bg-brand hover:text-white disabled:opacity-60"
       >
         {busy ? 'Adding…' : error ? 'Try again' : 'Quick add'}
       </button>
       {variants && (
-        <div className="absolute inset-x-0 top-0 z-10 flex aspect-[4/5] flex-col justify-end rounded-md bg-paper/95 p-3 backdrop-blur-sm" role="dialog" aria-label={`Choose an option for ${product.name}`}>
+        // Pops up directly above the button so it appears where the shopper tapped.
+        <div className="absolute inset-x-0 bottom-full z-20 mb-1.5 rounded-md border border-line bg-paper p-3 pr-8 shadow-lg" role="dialog" aria-label={`Choose an option for ${product.name}`}>
           <button type="button" onClick={() => setVariants(null)} aria-label="Close" className="absolute top-2 right-2 rounded-full p-1.5 text-ink-muted hover:text-ink">
             <X className="size-4" />
           </button>
@@ -66,6 +86,7 @@ export function QuickAdd({ product }: { product: ListingProduct }) {
               <button
                 key={v.id}
                 type="button"
+                data-option
                 disabled={v.stock === 0}
                 onClick={() => add(v)}
                 className={cn(
@@ -79,6 +100,6 @@ export function QuickAdd({ product }: { product: ListingProduct }) {
           </div>
         </div>
       )}
-    </>
+    </div>
   )
 }
